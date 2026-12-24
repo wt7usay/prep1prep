@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKTDC ET 2027 一站式備戰中心</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+  <!-- Header -->
+  <header class="bg-blue-900 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col md:flex-row justify-between items-center gap-3">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">HKTDC ET 2027 備戰 Command Center</h1>
+        <p class="text-blue-200 text-sm">每日情報追蹤・機構透視・Writing Test 實驗室・中英普三語模擬</p>
+      </div>
+      <div class="bg-blue-800 px-4 py-2 rounded-lg text-center border border-blue-700">
+        <div class="text-xs text-blue-200">距離預期 First-in（2027年1月）</div>
+        <div id="countdown" class="text-lg font-bold text-amber-300">計算中...</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs (已移除 Database 及 個人故事庫) -->
+  <nav class="bg-white border-b sticky top-0 z-10 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 flex overflow-x-auto gap-2 py-2 text-sm font-medium">
+      <button onclick="switchTab('news')" class="tab-btn px-4 py-2 rounded-md bg-blue-900 text-white whitespace-nowrap" data-tab="news">每日晨讀 Brief</button>
+      <button onclick="switchTab('org')" class="tab-btn px-4 py-2 rounded-md text-slate-600 hover:bg-slate-100 whitespace-nowrap" data-tab="org">HKTDC 機構與展覽</button>
+      <button onclick="switchTab('writing')" class="tab-btn px-4 py-2 rounded-md text-slate-600 hover:bg-slate-100 whitespace-nowrap" data-tab="writing">Writing Test 新聞稿</button>
+      <button onclick="switchTab('policy')" class="tab-btn px-4 py-2 rounded-md text-slate-600 hover:bg-slate-100 whitespace-nowrap" data-tab="policy">施政報告與商界焦點</button>
+      <button onclick="switchTab('interview')" class="tab-btn px-4 py-2 rounded-md text-slate-600 hover:bg-slate-100 whitespace-nowrap" data-tab="interview">中英普面試抽題室</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <!-- Tab 1: Daily News -->
+    <section id="tab-news" class="tab-content space-y-4">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">今日自動抓取情報</h2>
+          <p class="text-xs text-slate-500">最後更新：<span id="last-updated">載入中...</span></p>
+        </div>
+        <div class="flex flex-wrap gap-1 text-xs">
+          <span class="px-2 py-1 bg-amber-100 text-amber-800 rounded">北部都會區</span>
+          <span class="px-2 py-1 bg-emerald-100 text-emerald-800 rounded">銀髮經濟</span>
+          <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded">出海 / SME</span>
+          <span class="px-2 py-1 bg-purple-100 text-purple-800 rounded">會展 MICE</span>
+        </div>
+      </div>
+      <div id="news-container" class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white p-6 rounded-xl shadow-sm border text-slate-500 col-span-2 text-center">
+          正在讀取 <code>data.json</code>...（如果你未行過第一次爬蟲，去 GitHub 頂部 <strong>Actions</strong> → <strong>Daily News Update</strong> → <strong>Run workflow</strong> 手動行一次即可！）
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Org & Events (深度拆解版) -->
+    <section id="tab-org" class="tab-content hidden space-y-6">
+      <div class="bg-white p-6 rounded-xl shadow-sm border space-y-4">
+        <h2 class="text-xl font-bold text-blue-900">1. 管治與高層管理架構（Governance & Leadership）</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          HKTDC 係依據《香港貿易發展局條例》成立嘅法定機構，最高決策層係<strong>理事會（Council）</strong>，成員包括商界領袖、政府代表（如商務及經濟發展局常任秘書長）及各主要商會主席。
+        </p>
+        <div class="grid md:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 bg-slate-50 rounded-lg border">
+            <h3 class="font-bold text-blue-900">理事會主席（Chairman）</h3>
+            <p class="text-slate-600 mt-1">領導理事會制定長遠策略、代表局方出席國際高層會議及與特區政府、中央部委溝通。</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-lg border">
+            <h3 class="font-bold text-blue-900">總裁（Executive Director）</h3>
+            <p class="text-slate-600 mt-1">最高執行負責人，統籌日常營運、全球辦事處網絡運作、財政預算及大型旗艦活動落地。</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-lg border">
+            <h3 class="font-bold text-blue-900">副總裁（Deputy Executive Directors）</h3>
+            <p class="text-slate-600 mt-1">分別掌管唔同核心業務板塊（如：國際關係與傳訊、產品推廣、服務業拓展、數碼業務及行政等）。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-sm border space-y-4">
+        <h2 class="text-xl font-bold text-blue-900">2. 主要部門（Divisions）與實際日常工種</h2>
+        <p class="text-xs text-slate-500">了解唔同部門做啲咩，面試時先可以具體講到你想喺邊個範疇發揮所長：</p>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 border rounded-lg hover:border-blue-400 transition">
+            <h3 class="font-bold text-blue-900">產品推廣部（Product Promotion）</h3>
+            <p class="text-xs text-blue-700 font-medium mb-2">主要負責：大型實體及混合模式展覽</p>
+            <ul class="list-disc list-inside text-slate-600 space-y-1">
+              <li>籌辦電子、燈飾、鐘表、珠寶、玩具、禮品、家庭用品等國際展。</li>
+              <li><strong>日常工種：</strong> 招展、邀請海外買家團、規劃展場分區、同場地協調物流。</li>
+            </ul>
+          </div>
+          <div class="p-4 border rounded-lg hover:border-blue-400 transition">
+            <h3 class="font-bold text-blue-900">服務業拓展部（Service Promotion）</h3>
+            <p class="text-xs text-blue-700 font-medium mb-2">主要負責：論壇、峰會、四大支柱與新興服務業</p>
+            <ul class="list-disc list-inside text-slate-600 space-y-1">
+              <li>籌辦亞洲金融論壇（AFF）、一帶一路高峰論壇、亞洲醫療健康高峰論壇、授權展、影視展。</li>
+              <li><strong>日常工種：</strong> 擬定會議議題、邀請講者、協調贊助商及項目配對。</li>
+            </ul>
+          </div>
+          <div class="p-4 border rounded-lg hover:border-blue-400 transition">
+            <h3 class="font-bold text-blue-900">傳訊及公共事務部（Corporate Communication & Marketing）</h3>
+            <p class="text-xs text-blue-700 font-medium mb-2">主要負責：對外形象、傳媒聯絡、新聞稿</p>
+            <ul class="list-disc list-inside text-slate-600 space-y-1">
+              <li>管理 Media Room、回應傳媒查詢、策劃活動宣傳及數碼營銷。</li>
+              <li><strong>日常工種：</strong> 撰寫中英文新聞稿、演講辭、社交平台及危機公關。</li>
+            </ul>
+          </div>
+          <div class="p-4 border rounded-lg hover:border-blue-400 transition">
+            <h3 class="font-bold text-blue-900">研究部（Research）</h3>
+            <p class="text-xs text-blue-700 font-medium mb-2">主要負責：經貿數據、市場分析、政策建議</p>
+            <ul class="list-disc list-inside text-slate-600 space-y-1">
+              <li>發布經貿焦點、專題研習、出口指數同各地市場概況。</li>
+              <li><strong>日常工種：</strong> 收集宏觀數據、訪問港商、撰寫中英文分析報告。</li>
+            </ul>
+          </div>
+          <div class="p-4 border rounded-lg hover:border-blue-400 transition">
+            <h3 class="font-bold text-blue-900">國際及內地關係 / 全球辦事處</h3>
+            <p class="text-xs text-blue-700 font-medium mb-2">主要負責：香港「外聯」、海外推廣及中小企支援</p>
+            <ul class="list-disc list-inside text-slate-600 space-y-1">
+              <li>連繫全球辦事處，籌組商貿代表團「出海」或接待外國訪客。</li>
+              <li><strong>日常工種：</strong> 統籌外訪行程、B2B 配對、營運「GoGBA」及「T-box」。</li>
+            </ul>
+          </div>
+          <div class="p-4 border rounded-lg hover:border-blue-400 transition">
+            <h3 class="font-bold text-blue-900">電子商貿及數碼平台 / 展覽市場拓展</h3>
+            <p class="text-xs text-blue-700 font-medium mb-2">主要負責：Exhibition+ 線上線下融合</p>
+            <ul class="list-disc list-inside text-slate-600 space-y-1">
+              <li>營運貿發網採購及 AI 智能商貿配對平台「商對易」（Click2Match）。</li>
+              <li><strong>日常工種：</strong> UX 優化、數據分析、數碼廣告及跨境電商支援。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-blue-50 p-6 rounded-xl border border-blue-200 space-y-3">
+        <h2 class="text-xl font-bold text-blue-900">3. Executive Trainee (ET) 入去之後會做啲咩？</h2>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          ET 透過<strong>部門輪崗（Job Rotation）</strong>接觸核心業務，由執行過渡到項目管理。
+        </p>
+        <div class="grid md:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white p-3 rounded-lg border">
+            <div class="font-bold text-blue-900 mb-1">第 1 類：前線展覽/論壇</div>
+            <p class="text-slate-600">招展、聯絡講者、寫 rundown、現場統籌。</p>
+          </div>
+          <div class="bg-white p-3 rounded-lg border">
+            <div class="font-bold text-blue-900 mb-1">第 2 類：傳訊/文字支援</div>
+            <p class="text-slate-600">起草中英文新聞稿、演講辭、活動報告。</p>
+          </div>
+          <div class="bg-white p-3 rounded-lg border">
+            <div class="font-bold text-blue-900 mb-1">第 3 類：中小企支援/外聯</div>
+            <p class="text-slate-600">代表團外訪、T-box 工作坊、商會合作。</p>
+          </div>
+          <div class="bg-white p-3 rounded-lg border">
+            <div class="font-bold text-blue-900 mb-1">第 4 類：策略與數碼轉型</div>
+            <p class="text-slate-600">跨部門項目、數據分析、優化 Click2Match。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-sm border space-y-3">
+        <h2 class="text-xl font-bold text-blue-900">4. 全年旗艦活動速覽（面試必引用例子）</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="p-3 border">季度</th>
+                <th class="p-3 border">代表性旗艦活動</th>
+                <th class="p-3 border">核心關鍵字 / 意義</th>
+              </tr>
+            </thead>
+            <tbody class="text-slate-600">
+              <tr>
+                <td class="p-3 border font-medium">Q1（1–3月）</td>
+                <td class="p-3 border">亞洲金融論壇（AFF）、香港國際影視展（FILMART）</td>
+                <td class="p-3 border">綠色金融、Web3、跨區域資金配對、文創出海</td>
+              </tr>
+              <tr>
+                <td class="p-3 border font-medium">Q2（4–6月）</td>
+                <td class="p-3 border">香港國際創科展（InnoEX）、亞洲醫療健康高峰論壇</td>
+                <td class="p-3 border">AI 與智慧城市、<strong>銀髮經濟</strong>、醫療科技</td>
+              </tr>
+              <tr>
+                <td class="p-3 border font-medium">Q3（7–9月）</td>
+                <td class="p-3 border">香港書展、美食博覽、一帶一路高峰論壇</td>
+                <td class="p-3 border">B2C 盛事經濟、<strong>東盟/中東出海</strong>、基建合作</td>
+              </tr>
+              <tr>
+                <td class="p-3 border font-medium">Q4（10–12月）</td>
+                <td class="p-3 border">香港秋季電子產品展、亞洲物流航運及空運會議</td>
+                <td class="p-3 border">智能家居、低空經濟、供應鏈重組與轉型</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Writing Test -->
+    <section id="tab-writing" class="tab-content hidden space-y-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-xl shadow-sm border space-y-3">
+          <h2 class="text-xl font-bold text-blue-900">新聞稿（Press Release）標準格式</h2>
+          <ol class="list-decimal list-inside text-sm space-y-2 text-slate-700">
+            <li><strong>標題（Headline）：</strong> 一句講晒核心亮點＋數字。</li>
+            <li><strong>導語（Lead Paragraph）：</strong> 交代 Who / What / When / Where / Why。</li>
+            <li><strong>核心數據與內容：</strong> 列出活動規模、展商數量、重點主題。</li>
+            <li><strong>高層引述（Quote）：</strong> 引用主席或總裁說話。</li>
+            <li><strong>尾段簡介（Boilerplate）：</strong> 固定簡介 HKTDC 背景，以 <code>###</code> 或 <code>— 完 —</code> 結尾。</li>
+          </ol>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-sm border space-y-3">
+          <h2 class="text-xl font-bold text-blue-900">即時寫作練習區</h2>
+          <p class="text-xs text-slate-500">模擬題目：為一場「大灣區中小企數碼出海論壇」寫一段約 100 字嘅導語。</p>
+          <textarea class="w-full h-40 p-3 border rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none" placeholder="喺呢度開始寫你嘅練習..."></textarea>
+          <details class="mt-4 bg-slate-50 border rounded-lg p-3 text-sm">
+            <summary class="cursor-pointer font-bold text-blue-900">👀 撳呢度睇參考範本（中英 Reference + 靚字）</summary>
+            <div class="mt-3 space-y-2 text-slate-700 leading-relaxed text-xs">
+              <p><strong>標題：</strong> 貿發局舉辦大灣區中小企數碼出海論壇 匯聚逾五百名政商及電商領袖共拓新興市場</p>
+              <p><strong>中文導語：</strong> 由香港貿易發展局主辦的「大灣區中小企數碼出海論壇」今日於會展中心揭幕，吸引來自香港、大灣區及東盟逾500名代表出席。</p>
+              <p><strong>EN Lead：</strong> The HKTDC today hosted the GBA SME Digital Going-Global Forum at the HKCEC, gathering over 500 business leaders and SME representatives.</p>
+              <p class="text-blue-800 pt-1"><strong>常用詞彙：</strong> go global ・ super-connector ・ business matching ・ empower SMEs</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Policy (可展開答題兵器庫) -->
+    <section id="tab-policy" class="tab-content hidden space-y-4">
+      <div class="bg-white p-6 rounded-xl shadow-sm border space-y-4">
+        <div>
+          <h2 class="text-xl font-bold text-blue-900">施政報告與商界焦點（撳開睇答題框架）</h2>
+          <p class="text-xs text-slate-500 mt-1">將抽象政策字眼轉化為 HKTDC 面試可直接引用嘅答題角度：</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <details class="p-4 border rounded-lg bg-slate-50 group">
+            <summary class="cursor-pointer font-bold text-blue-900 flex justify-between items-center">
+              <span>北部都會區 & 河套區</span>
+              <span class="text-xs font-normal text-slate-500">撳開 ▼</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t text-xs text-slate-700 space-y-2">
+              <p><strong>核心意義：</strong> 創科與跨境合作引擎，帶動研發成果商品化、高端製造及專業服務需求。</p>
+              <p><strong>HKTDC 角色：</strong> 透過 InnoEX、創科館及商貿配對（Click2Match）幫科研項目搵海外資金同買家。</p>
+              <p><strong>可能考題：</strong> 「北部都會區對香港會展業及中小企有咩新機遇？」</p>
+              <p class="bg-white p-2 rounded border text-blue-900"><strong>答題框架：</strong> 研發落地（河套）→ 香港展覽試水溫 → 專業服務與資金對接 → 拓展國際市場。</p>
+            </div>
+          </details>
+
+          <details class="p-4 border rounded-lg bg-slate-50 group">
+            <summary class="cursor-pointer font-bold text-blue-900 flex justify-between items-center">
+              <span>銀髮經濟（Silver Economy）</span>
+              <span class="text-xs font-normal text-slate-500">撳開 ▼</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t text-xs text-slate-700 space-y-2">
+              <p><strong>核心意義：</strong> 高齡化帶動醫療科技、樂齡產品、養生旅遊及保險理財需求。</p>
+              <p><strong>HKTDC 角色：</strong> 亞洲醫療健康高峰論壇、醫療展增設樂齡專區，降低中小企試水溫成本。</p>
+              <p><strong>可能考題：</strong> 「香港發展銀髮經濟最大嘅機遇同挑戰係咩？」</p>
+              <p class="bg-white p-2 rounded border text-blue-900"><strong>答題框架：</strong> 機遇（大灣區市場＋高消費力長者）→ 挑戰（研發/合規門檻）→ 解法（展覽配對＋標準互認）。</p>
+            </div>
+          </details>
+
+          <details class="p-4 border rounded-lg bg-slate-50 group">
+            <summary class="cursor-pointer font-bold text-blue-900 flex justify-between items-center">
+              <span>中小企出海 & 電商轉型</span>
+              <span class="text-xs font-normal text-slate-500">撳開 ▼</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t text-xs text-slate-700 space-y-2">
+              <p><strong>核心意義：</strong> 面對關稅與地緣政治，港商分散風險至東盟、中東及新興市場。</p>
+              <p><strong>HKTDC 角色：</strong> 全球辦事處網絡、T-box 支援、貿發局經貿研究及跨境電商培訓。</p>
+              <p><strong>可能考題：</strong> 「How can HKTDC help SMEs go global amid trade tensions?」</p>
+              <p class="bg-white p-2 rounded border text-blue-900"><strong>答題框架：</strong> 市場情報（去邊）→ 合規與融資（點去）→ 展覽與買家配對（賣畀邊個）。</p>
+            </div>
+          </details>
+
+          <details class="p-4 border rounded-lg bg-slate-50 group">
+            <summary class="cursor-pointer font-bold text-blue-900 flex justify-between items-center">
+              <span>盛事經濟與會展 MICE</span>
+              <span class="text-xs font-normal text-slate-500">撳開 ▼</span>
+            </summary>
+            <div class="mt-3 pt-3 border-t text-xs text-slate-700 space-y-2">
+              <p><strong>核心意義：</strong> 高增值商務旅客（Overnight MICE）消費力遠高於一般旅客，帶動酒店、餐飲及專業服務。</p>
+              <p><strong>HKTDC 角色：</strong> Exhibition+ 線上線下融合模式，將實體 4 日展覽延伸至全年商機。</p>
+              <p><strong>可能考題：</strong> 「點樣確保香港盛事經濟唔止係旺丁，仲可以旺財？」</p>
+              <p class="bg-white p-2 rounded border text-blue-900"><strong>答題框架：</strong> 精準邀請高消費買家 → 串連旅遊/餐飲優惠 → 數碼平台延續成交。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: Interview Simulator -->
+    <section id="tab-interview" class="tab-content hidden">
+      <div class="bg-white p-8 rounded-xl shadow-sm border max-w-2xl mx-auto text-center space-y-6">
+        <h2 class="text-xl font-bold text-blue-900">中英普三語面試隨機抽題器</h2>
+        <div class="flex justify-center gap-2 text-sm">
+          <button onclick="setLang('cantonese')" class="lang-btn px-3 py-1.5 rounded-full bg-blue-100 text-blue-900 font-medium" data-lang="cantonese">廣東話</button>
+          <button onclick="setLang('english')" class="lang-btn px-3 py-1.5 rounded-full bg-slate-100 text-slate-600" data-lang="english">English</button>
+          <button onclick="setLang('mandarin')" class="lang-btn px-3 py-1.5 rounded-full bg-slate-100 text-slate-600" data-lang="mandarin">普通話</button>
+        </div>
+        <div class="p-6 bg-slate-50 rounded-xl border min-h-[140px] flex flex-col justify-center">
+          <p id="question-text" class="text-lg font-medium text-slate-800">撳下面個掣，隨機抽一條面試題！</p>
+          <p id="question-hint" class="text-xs text-slate-500 mt-3"></p>
+        </div>
+        <button onclick="drawQuestion()" class="px-6 py-3 bg-blue-900 hover:bg-blue-800 text-white font-semibold rounded-lg shadow transition">
+          🎲 抽一條新問題
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Countdown to Jan 25, 2027
+    function updateCountdown() {
+      const target = new Date('2027-01-25T09:00:00+08:00').getTime();
+      const now = new Date().getTime();
+      const diff = target - now;
+      if (diff <= 0) {
+        document.getElementById('countdown').innerText = '面試加油！';
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById('countdown').innerText = `約 ${days} 日`;
+    }
+    updateCountdown();
+
+    // Tab Switching
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-blue-900', 'text-white');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+      });
+      const active = document.querySelector(`[data-tab="${tabId}"]`);
+      active.classList.add('bg-blue-900', 'text-white');
+      active.classList.remove('text-slate-600', 'hover:bg-slate-100');
+    }
+
+    // 自動幫每篇新聞配對 Topic 同答題框架
+    function getNewsFramework(a) {
+      const text = ((a.title || '') + ' ' + (a.summary || '')).toLowerCase();
+      if (text.includes('trade') || text.includes('tariff') || text.includes('truce') || text.includes('deal')) {
+        return { topic: '國際貿易 / 供應鏈', tip: '可答題：地緣政治下，HKTDC 點幫中小企分散市場（東盟/中東）及做風險對沖。' };
+      }
+      if (text.includes('ev') || text.includes('battery') || text.includes('tech') || text.includes('ai')) {
+        return { topic: '創科 / 綠色轉型', tip: '可答題：扣連香港國際創科展（InnoEX）及香港電子展，講綠色科技與供應鏈升級。' };
+      }
+      if (text.includes('investment') || text.includes('buy-back') || text.includes('wealth') || text.includes('insurance') || text.includes('bank')) {
+        return { topic: '金融 / 資金配對', tip: '可答題：扣連亞洲金融論壇（AFF）及香港「超級聯繫人」融資角色。' };
+      }
+      if (text.includes('luxury') || text.includes('brand') || text.includes('coffee') || text.includes('shopper')) {
+        return { topic: '品牌出海 / 內需消費', tip: '可答題：消費市場轉變下，品牌點樣透過香港展覽及跨境電商搵新增長點。' };
+      }
+      return { topic: '宏觀商貿動態', tip: '可答題：留意行業趨勢點影響中小企，思考 HKTDC 經貿研究部可以點解讀。' };
+    }
+
+    // Load News from data.json (按日期分組 + 可逐日收合 + 自動配對答題框架)
+    fetch('data.json')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('last-updated').innerText = data.last_updated || '未知';
+        const container = document.getElementById('news-container');
+        if (!data.articles || data.articles.length === 0) {
+          container.innerHTML = '<div class="col-span-2 text-center p-6 bg-white rounded-xl border text-slate-500">暫時未有文章，請去 GitHub Actions 手動行一次爬蟲。</div>';
+          return;
+        }
+
+        const grouped = {};
+        data.articles.forEach(a => {
+          const day = a.saved_date || (a.date || '').slice(0, 10) || '未分類日期';
+          if (!grouped[day]) grouped[day] = [];
+          grouped[day].push(a);
+        });
+
+        const sortedDays = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
+
+        container.className = 'space-y-4';
+        container.innerHTML = sortedDays.map((day, idx) => `
+          <details class="bg-white rounded-xl shadow-sm border overflow-hidden" ${idx === 0 ? 'open' : ''}>
+            <summary class="cursor-pointer px-5 py-3 bg-slate-100 hover:bg-slate-200 transition flex justify-between items-center font-bold text-blue-900">
+              <span>📅 ${day} ${idx === 0 ? '<span class="ml-2 text-xs bg-amber-400 text-slate-900 px-2 py-0.5 rounded-full">最新</span>' : ''}</span>
+              <span class="text-xs font-normal text-slate-500">共 ${grouped[day].length} 篇（撳開/收合）</span>
+            </summary>
+            <div class="p-4 grid md:grid-cols-2 gap-4">
+              ${grouped[day].map(a => {
+                const fw = getNewsFramework(a);
+                const tags = (a.tags && a.tags.length) ? a.tags : [fw.topic];
+                return `
+                <div class="bg-slate-50 p-4 rounded-lg border hover:border-blue-400 transition flex flex-col justify-between gap-2">
+                  <a href="${a.link}" target="_blank" class="block">
+                    <div class="flex justify-between items-center text-xs text-slate-400 mb-1.5">
+                      <span class="font-semibold text-blue-800">${a.source}</span>
+                      <span>${(a.date || '').slice(0, 16)}</span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-1.5 leading-snug text-sm hover:text-blue-800">${a.title}</h3>
+                    <p class="text-xs text-slate-600 line-clamp-2 mb-2">${a.summary || ''}</p>
+                    <div class="flex flex-wrap gap-1">
+                      ${tags.map(t => `<span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[11px] font-medium">${t}</span>`).join('')}
+                    </div>
+                  </a>
+                  <div class="mt-1 p-2 bg-white border border-blue-100 rounded text-[11px] text-blue-900">
+                    <strong>🎯 答題角度：</strong>${fw.tip}
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </details>
+        `).join('');
+      })
+      .catch(() => {
+        document.getElementById('last-updated').innerText = '未有資料';
+      });
+
+    // Interview Questions Bank
+    let currentLang = 'cantonese';
+    const questions = {
+      cantonese: [
+        { q: '點解你想加入 HKTDC 做 Executive Trainee？', h: '貼士：將個人背景連結到 HKTDC「幫港商走出去、引進來」嘅使命。' },
+        { q: '你覺得香港發展「銀髮經濟」最大嘅機遇同挑戰係咩？', h: '貼士：提醫療科技、樂齡展（例如亞洲醫療健康高峰論壇）同中小企轉型。' },
+        { q: '如果一個傳統香港中小企想「出海」去東盟市場，你會建議 HKTDC 點幫佢？', h: '貼士：提 T-box 計劃、海外展覽、商對易（Click2Match）及研究報告。' }
+      ],
+      english: [
+        { q: 'Why are you interested in joining HKTDC as an Executive Trainee?', h: 'Hint: Link your strengths to Hong Kong’s role as a super-connector.' },
+        { q: 'How can HKTDC help local SMEs navigate geopolitical uncertainties?', h: 'Hint: Mention market diversification (ASEAN, Middle East) and digital trade.' },
+        { q: 'Which HKTDC flagship event interests you most, and why?', h: 'Hint: Pick one (e.g., AFF, Electronics Fair) and explain its economic value.' }
+      ],
+      mandarin: [
+        { q: '你认为香港在推动大湾区企业“出海”方面有什么独特优势？', h: '贴士：强调国际金融中心、专业服务、展会平台及一国两制优势。' },
+        { q: '如果由你负责一场国际展览的宣传，你会如何吸引更多海外买家？', h: '贴士：结合线上线下推广、KOL/媒体合作、商贸配对服务。' }
+      ]
+    };
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('bg-blue-100', 'text-blue-900', 'font-medium');
+        btn.classList.add('bg-slate-100', 'text-slate-600');
+      });
+      const active = document.querySelector(`[data-lang="${lang}"]`);
+      active.classList.add('bg-blue-100', 'text-blue-900', 'font-medium');
+      active.classList.remove('bg-slate-100', 'text-slate-600');
+      drawQuestion();
+    }
+
+    function drawQuestion() {
+      const list = questions[currentLang];
+      const item = list[Math.floor(Math.random() * list.length)];
+      document.getElementById('question-text').innerText = item.q;
+      document.getElementById('question-hint').innerText = item.h;
+    }
+  </script>
+</body>
+</html>
