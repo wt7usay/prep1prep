@@ -1,6 +1,96 @@
 {
-  "last_updated": "2026-12-30 00:40 UTC",
+  "last_updated": "2026-12-31 00:38 UTC",
   "articles": [
+    {
+      "source": "SCMP Business",
+      "title": "All change? Hong Kong faces upheaval with 8 head regulators due to finish terms in 2027",
+      "summary": "Eight top bosses at Hong Kong financial regulatory bodies – including four CEOs and four chairpeople – are set to end their current terms in office in 2027, with some possibly stay...",
+      "link": "https://www.scmp.com/business/banking-finance/article/3379820/all-change-hong-kong-faces-upheaval-8-head-regulators-due-finish-terms-2027",
+      "date": "Wed, 30 Dec 2026 23:00:16 +0000",
+      "saved_date": "2026-12-31",
+      "tags": []
+    },
+    {
+      "source": "SCMP Business",
+      "title": "How Etihad’s code-share deal could help China’s C919 jet build its international profile",
+      "summary": "China’s home-grown C919 passenger jet is set to gain greater international exposure through a code-share agreement with Etihad Airways, allowing travellers from the Middle Eastern ...",
+      "link": "https://www.scmp.com/economy/china-economy/article/3379811/how-etihads-code-share-deal-could-help-chinas-c919-jet-build-its-international-profile",
+      "date": "Wed, 30 Dec 2026 11:00:09 +0000",
+      "saved_date": "2026-12-31",
+      "tags": []
+    },
+    {
+      "source": "SCMP Business",
+      "title": "Mainland hotel operator hedges peak demand with lease on Hong Kong student housing: analysts",
+      "summary": "The first-ever entry of a mainland Chinese hotel operator into Hong Kong’s student housing market reflects the sector’s strong appeal to investors, even though demand will eventual...",
+      "link": "https://www.scmp.com/business/article/3379818/mainland-hotel-operator-hedges-peak-demand-lease-hong-kong-student-housing-analysts",
+      "date": "Wed, 30 Dec 2026 10:00:17 +0000",
+      "saved_date": "2026-12-31",
+      "tags": []
+    },
+    {
+      "source": "SCMP Business",
+      "title": "China eyes AI breakthrough in chip design, but US models remain crucial to progress",
+      "summary": "Chinese researchers are increasingly turning to artificial intelligence agents to write chip-design software in a push to work around tightening US tech curbs, even as new studies ...",
+      "link": "https://www.scmp.com/tech/tech-war/article/3379765/china-eyes-ai-breakthrough-chip-design-us-models-remain-crucial-progress",
+      "date": "Wed, 30 Dec 2026 09:00:09 +0000",
+      "saved_date": "2026-12-31",
+      "tags": []
+    },
+    {
+      "source": "SCMP Business",
+      "title": "Gold on track for bumpy 2027 after steepest annual decline in 13 years",
+      "summary": "Gold is heading for a bumpy ride in 2027 after emerging as one of the worst-performing asset classes this year, with the precious metal expected to record its steepest annual decli...",
+      "link": "https://www.scmp.com/business/commodities/article/3379770/gold-track-bumpy-2027-after-steepest-annual-decline-13-years",
+      "date": "Wed, 30 Dec 2026 08:00:45 +0000",
+      "saved_date": "2026-12-31",
+      "tags": []
+    },
+    {
+      "source": "Nikkei Asia",
+      "title": "AI's massive funding needs test Japan's penchant for bank deposits",
+      "summary": "",
+      "link": "https://asia.nikkei.com/business/markets/ai-s-massive-funding-needs-test-japan-s-penchant-for-bank-deposits",
+      "date": "2026-12-31",
+      "saved_date": "2026-12-31",
+      "tags": []
+    },
+    {
+      "source": "Nikkei Asia",
+      "title": "Fujitsu plans $1.8bn quantum computing build-up in Japan",
+      "summary": "",
+      "link": "https://asia.nikkei.com/business/technology/fujitsu-plans-1.8bn-quantum-computing-build-up-in-japan",
+      "date": "2026-12-31",
+      "saved_date": "2026-12-31",
+      "tags": []
+    },
+    {
+      "source": "Nikkei Asia",
+      "title": "South Korean investors strap in for AI's wild ride",
+      "summary": "",
+      "link": "https://asia.nikkei.com/opinion/south-korean-investors-strap-in-for-ai-s-wild-ride",
+      "date": "2026-12-31",
+      "saved_date": "2026-12-31",
+      "tags": []
+    },
+    {
+      "source": "Nikkei Asia",
+      "title": "Labubu challenger Yuy gains ground in fierce China character goods market",
+      "summary": "",
+      "link": "https://asia.nikkei.com/business/media-entertainment/labubu-challenger-yuy-gains-ground-in-fierce-china-character-goods-market",
+      "date": "2026-12-31",
+      "saved_date": "2026-12-31",
+      "tags": []
+    },
+    {
+      "source": "Nikkei Asia",
+      "title": "Fujifilm to deploy real-time AI diagnostics in medical imaging",
+      "summary": "",
+      "link": "https://asia.nikkei.com/business/technology/artificial-intelligence/fujifilm-to-deploy-real-time-ai-diagnostics-in-medical-imaging",
+      "date": "2026-12-31",
+      "saved_date": "2026-12-31",
+      "tags": []
+    },
     {
       "source": "SCMP Business",
       "title": "From local comfort food to global franchise: Chinese ‘malatang’ king’s South Korea test",
