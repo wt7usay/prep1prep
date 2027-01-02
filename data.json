@@ -1,6 +1,96 @@
 {
-  "last_updated": "2027-01-01 00:42 UTC",
+  "last_updated": "2027-01-02 00:39 UTC",
   "articles": [
+    {
+      "source": "SCMP Business",
+      "title": "Shanghai and Hong Kong expanding efforts to build cross-border gold trading ecosystem",
+      "summary": "When Shanghai outlined its newest five-year plan, commodity pricing power – particularly that of strategically important gold – was placed on the centre stage alongside ambitions t...",
+      "link": "https://www.scmp.com/business/commodities/article/3380062/shanghai-and-hong-kong-expanding-efforts-build-cross-border-gold-trading-ecosystem",
+      "date": "Sat, 02 Jan 2027 00:00:15 +0000",
+      "saved_date": "2027-01-02",
+      "tags": []
+    },
+    {
+      "source": "SCMP Business",
+      "title": "Luxury rebound? Western brands face challenges from local peers, changing consumer habits",
+      "summary": "At the basement level of China World Mall, a luxury hub in downtown Beijing, hoardings cover the future store for Los Angeles yoga apparel brand Alo Yoga. The large space became va...",
+      "link": "https://www.scmp.com/business/article/3378792/luxury-rebound-western-brands-face-challenges-local-peers-changing-consumer-habits",
+      "date": "Fri, 01 Jan 2027 10:00:12 +0000",
+      "saved_date": "2027-01-02",
+      "tags": []
+    },
+    {
+      "source": "SCMP Business",
+      "title": "Police place BYD Electronic executive in custody; firm says not related to business",
+      "summary": "A senior executive at BYD Electronic, the Hong Kong-listed subsidiary of Chinese electric vehicle giant BYD, has been placed in criminal custody by Chinese police, with the company...",
+      "link": "https://www.scmp.com/business/article/3380048/police-place-byd-electronic-executive-custody-firm-says-not-related-business",
+      "date": "Fri, 01 Jan 2027 08:01:50 +0000",
+      "saved_date": "2027-01-02",
+      "tags": []
+    },
+    {
+      "source": "SCMP Business",
+      "title": "Hong Kong expects more rate rises in 2027, cost of funding to get higher: analysts",
+      "summary": "Hong Kong commercial banks could increase interest rates again in 2027, while the US Federal Reserve is expected to press ahead with an interest-rate increase of up to half a perce...",
+      "link": "https://www.scmp.com/business/article/3380026/hong-kong-expects-more-rate-rises-2027-cost-funding-get-higher-analysts",
+      "date": "Fri, 01 Jan 2027 06:30:09 +0000",
+      "saved_date": "2027-01-02",
+      "tags": []
+    },
+    {
+      "source": "SCMP Business",
+      "title": "What are the 5 Hong Kong IPOs highly anticipated this year?",
+      "summary": "Hong Kong’s IPO market has a backlog of more than 600 companies waiting to list, setting up a decisive test of investor appetite after a slowdown late last year.\nAnalysts have said...",
+      "link": "https://www.scmp.com/business/banking-finance/article/3379981/what-are-5-hong-kong-ipos-highly-anticipated-year",
+      "date": "Fri, 01 Jan 2027 05:11:10 +0000",
+      "saved_date": "2027-01-02",
+      "tags": []
+    },
+    {
+      "source": "Nikkei Asia",
+      "title": "China's BYD relies on foreign markets to notch 6th straight year of growth",
+      "summary": "",
+      "link": "https://asia.nikkei.com/business/automobiles/electric-vehicles/china-s-byd-relies-on-foreign-markets-to-notch-6th-straight-year-of-growth",
+      "date": "2027-01-02",
+      "saved_date": "2027-01-02",
+      "tags": []
+    },
+    {
+      "source": "Nikkei Asia",
+      "title": "Sony, Hitachi, others join to nurture Japanese chip design engineers",
+      "summary": "",
+      "link": "https://asia.nikkei.com/business/electronics/sony-hitachi-others-join-to-nurture-japanese-chip-design-engineers",
+      "date": "2027-01-02",
+      "saved_date": "2027-01-02",
+      "tags": []
+    },
+    {
+      "source": "Nikkei Asia",
+      "title": "CVC Capital expects Japan's private equity market to grow up to 10% a year",
+      "summary": "",
+      "link": "https://asia.nikkei.com/editor-s-picks/interview/cvc-capital-expects-japan-s-private-equity-market-to-grow-up-to-10-a-year",
+      "date": "2027-01-02",
+      "saved_date": "2027-01-02",
+      "tags": []
+    },
+    {
+      "source": "Nikkei Asia",
+      "title": "Walmart faces critical year in India with new Flipkart leadership",
+      "summary": "",
+      "link": "https://asia.nikkei.com/business/retail/walmart-faces-critical-year-in-india-with-new-flipkart-leadership",
+      "date": "2027-01-02",
+      "saved_date": "2027-01-02",
+      "tags": []
+    },
+    {
+      "source": "Nikkei Asia",
+      "title": "Japan opens door to robotaxis, but can they save aging communities?",
+      "summary": "",
+      "link": "https://asia.nikkei.com/business/automobiles/japan-opens-door-to-robotaxis-but-can-they-save-aging-communities",
+      "date": "2027-01-02",
+      "saved_date": "2027-01-02",
+      "tags": []
+    },
     {
       "source": "SCMP Business",
       "title": "Golden hour: HKGX chairman says exchange can bridge mainland refineries, global firms",
@@ -805,14 +895,6 @@
       "tags": [
         "Trade"
       ]
-    },
-    {
-      "source": "Nikkei Asia",
-      "title": "Telecom giant Veon targets rural Pakistan with loss-making Apna bank buyout",
-      "summary": "",
-      "link": "https://asia.nikkei.com/business/telecommunication/telecom-giant-veon-targets-rural-pakistan-with-loss-making-apna-bank-buyout",
-      "date": "",
-      "tags": []
     }
   ]
 }
