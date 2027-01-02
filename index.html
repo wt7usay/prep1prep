@@ -357,26 +357,46 @@
       return { topic: '宏觀商貿動態', tip: '可答題：留意行業趨勢點影響中小企，思考 HKTDC 經貿研究部可以點解讀。' };
     }
 
-    // Load News from data.json (按日期分組 + 可逐日收合 + 自動配對答題框架)
-    fetch('data.json')
-      .then(res => res.json())
-      .then(data => {
-        document.getElementById('last-updated').innerText = data.last_updated || '未知';
-        const container = document.getElementById('news-container');
-        if (!data.articles || data.articles.length === 0) {
-          container.innerHTML = '<div class="col-span-2 text-center p-6 bg-white rounded-xl border text-slate-500">暫時未有文章，請去 GitHub Actions 手動行一次爬蟲。</div>';
+   function normalizeDate(raw) {
+      if (!raw) return '未分類日期';
+      const isoMatch = String(raw).match(/^(\d{4}-\d{2}-\d{2})/);
+      if (isoMatch) return isoMatch[1];
+      const parsed = new Date(raw);
+      if (isNaN(parsed.getTime())) return '未分類日期';
+      const y = parsed.getFullYear();
+      const m = String(parsed.getMonth() + 1).padStart(2, '0');
+      const d = String(parsed.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    async function loadNews() {
+      const container = document.getElementById('news-container');
+      const status = document.getElementById('news-status');
+      try {
+        const res = await fetch('data.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const articles = Array.isArray(data) ? data : (data.articles || []);
+        if (!articles.length) {
+          status.innerText = '暫無新聞資料';
+          container.innerHTML = '<div class="bg-white p-6 rounded-xl border text-sm text-slate-500">data.json 暫時未有文章。</div>';
           return;
         }
 
         const grouped = {};
-        data.articles.forEach(a => {
-          const day = a.saved_date || (a.date || '').slice(0, 10) || '未分類日期';
+        articles.forEach(a => {
+          const day = normalizeDate(a.date);
           if (!grouped[day]) grouped[day] = [];
           grouped[day].push(a);
         });
 
-        const sortedDays = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
+        const sortedDays = Object.keys(grouped).sort((a, b) => {
+          if (a === '未分類日期') return 1;
+          if (b === '未分類日期') return -1;
+          return b.localeCompare(a);
+        });
 
+        status.innerText = `共 ${articles.length} 篇`;
         container.className = 'space-y-4';
         container.innerHTML = sortedDays.map((day, idx) => `
           <details class="bg-white rounded-xl shadow-sm border overflow-hidden" ${idx === 0 ? 'open' : ''}>
@@ -389,31 +409,34 @@
                 const fw = getNewsFramework(a);
                 const tags = (a.tags && a.tags.length) ? a.tags : [fw.topic];
                 return `
-                <div class="bg-slate-50 p-4 rounded-lg border hover:border-blue-400 transition flex flex-col justify-between gap-2">
-                  <a href="${a.link}" target="_blank" class="block">
-                    <div class="flex justify-between items-center text-xs text-slate-400 mb-1.5">
-                      <span class="font-semibold text-blue-800">${a.source}</span>
-                      <span>${(a.date || '').slice(0, 16)}</span>
+                  <div class="bg-slate-50 p-4 rounded-lg border hover:border-blue-400 transition flex flex-col justify-between gap-2">
+                    <a href="${a.link || '#'}" target="_blank" rel="noopener noreferrer" class="block">
+                      <div class="flex justify-between items-center text-xs text-slate-400 mb-1.5">
+                        <span class="font-semibold text-blue-800">${a.source || 'Brief'}</span>
+                        <span>${(a.date || '').slice(0, 16)}</span>
+                      </div>
+                      <h3 class="font-bold text-slate-900 mb-1.5 leading-snug text-sm hover:text-blue-800">${a.title || ''}</h3>
+                      <p class="text-xs text-slate-600 line-clamp-2 mb-2">${a.summary || ''}</p>
+                      <div class="flex flex-wrap gap-1">
+                        ${tags.map(t => `<span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[11px] font-medium">${t}</span>`).join('')}
+                      </div>
+                    </a>
+                    <div class="mt-1 p-2 bg-white border border-blue-100 rounded text-[11px] text-blue-900">
+                      <strong>🎯 答題角度：</strong>${fw.tip}
                     </div>
-                    <h3 class="font-bold text-slate-900 mb-1.5 leading-snug text-sm hover:text-blue-800">${a.title}</h3>
-                    <p class="text-xs text-slate-600 line-clamp-2 mb-2">${a.summary || ''}</p>
-                    <div class="flex flex-wrap gap-1">
-                      ${tags.map(t => `<span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[11px] font-medium">${t}</span>`).join('')}
-                    </div>
-                  </a>
-                  <div class="mt-1 p-2 bg-white border border-blue-100 rounded text-[11px] text-blue-900">
-                    <strong>🎯 答題角度：</strong>${fw.tip}
                   </div>
-                </div>`;
+                `;
               }).join('')}
             </div>
           </details>
         `).join('');
-      })
-      .catch(() => {
-        document.getElementById('last-updated').innerText = '未有資料';
-      });
-
+      } catch (err) {
+        status.innerText = '讀取失敗';
+        container.innerHTML = `<div class="bg-white p-6 rounded-xl border text-sm text-rose-600">未能載入 data.json（${err.message}）。</div>`;
+      }
+    }
+    loadNews();
+        
     // Interview Questions Bank
     let currentLang = 'cantonese';
     const questions = {
